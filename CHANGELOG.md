@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.1.0]
 ### Added
 * `getSpeedTestResult()`/`getSpeedTestResultSignal()` now include `latency` and `jitter`, both in
   milliseconds (unlike `duration`, which is seconds). `latency` is the median time-to-first-byte across the
@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   latency samples, a measure of how much TTFB varied between iterations (`0` with fewer than 2 successful
   iterations). `getBps()`/`getKbps()`/`getMbps()` and their signal equivalents are unaffected — they only ever
   exposed the numeric speed, by [jrquick17](https://github.com/jrquick17)
+
+### Changed
+* Updated workspace dependencies to the latest compatible minor/patch versions: Angular `22.3.4` (`@angular/cdk`
+  & `@angular/material` `22.3.5`, `@angular/build` & `@angular/cli` `22.3.2`, `ng-packagr` `22.3.0`),
+  `angular-eslint` `22.9.0`, `eslint` `10.17.0` (with explicit `@eslint/js` devDependency), `typescript-eslint`
+  `8.79.0`, `vite` `8.4.6`, `vitest` `5.1.2`, `rxjs` `7.8.2`, `zone.js` `0.16.4`, `jsdom` `30.1.3`, `rimraf`
+  `6.1.7`, and `@types/node` `26.6.12`; pinned `typescript` to `~6.0.3` (and added a Dependabot ignore for
+  `>=6.1.0`) to satisfy Angular 22's `>=6.0 <6.1` peer dependency requirement and restore clean `npm ci` runs.
 
 ## [4.0.0]
 ### Changed
